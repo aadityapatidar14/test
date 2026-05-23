@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Meta Tags -->
+  <title>Zenith - Premium Personal Finance & Wealth Dashboard</title>
+  <meta name="description" content="Zenith is a premium, high-fidelity glassmorphic wealth dashboard tracker for smart financial management, goal setting, dynamic budgeting, and investment projections.">
+  <meta name="author" content="Zenith Dev">
+
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Chart.js CDN for interactive visual analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body data-theme="dark">
+
+  <div class="app-container">
+
+    <!-- ==========================================================================
+         SIDEBAR: Navigation & Profile
+         ========================================================================== -->
+    <aside class="sidebar glass-panel" aria-label="Main Navigation">
+      <div class="sidebar-top">
+        <div class="sidebar-logo">
+          <div class="logo-circle">
+            <!-- Neon abstract icon -->
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2L2 22h20L12 2zm0 4.5l6.5 13H5.5L12 6.5z"/>
+            </svg>
+          </div>
+          <span class="logo-title text-gradient">ZENITH</span>
+        </div>
+
+        <nav class="sidebar-menu">
+          <li class="menu-item active" data-view="dashboard" id="nav-dashboard">
+            <a class="menu-link">
+              <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li class="menu-item" data-view="transactions" id="nav-transactions">
+            <a class="menu-link">
+              <svg viewBox="0 0 24 24"><path d="M4 14h6v-4H4v4zm0 5h6v-4H4v4zM4 9h6V5H4v4zm8 10h8v-4h-8v4zm0-5h8v-4h-8v4zm0-9v4h8V5h-8z"/></svg>
+              <span>Ledger</span>
+            </a>
+          </li>
+          <li class="menu-item" data-view="budgets" id="nav-budgets">
+            <a class="menu-link">
+              <svg viewBox="0 0 24 24"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+              <span>Budgets</span>
+            </a>
+          </li>
+          <li class="menu-item" data-view="goals" id="nav-goals">
+            <a class="menu-link">
+              <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-8 14H5v-2h6v2zm8-4H5v-2h14v2zm0-4H5V7h14v2z"/></svg>
+              <span>Savings Goals</span>
+            </a>
+          </li>
+          <li class="menu-item" data-view="projections" id="nav-projections">
+            <a class="menu-link">
+              <svg viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6.2-6.2 4 4 6.3-6.29L22 12V6z"/></svg>
+              <span>Wealth Forecast</span>
+            </a>
+          </li>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="profile-avatar">U</div>
+        <div class="profile-info">
+          <span class="profile-name">User Account</span>
+          <span class="profile-status">Zenith Premium</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==========================================================================
+         MAIN AREA: Content Views & Navigation Headers
+         ========================================================================== -->
+    <main class="main-content">
+
+      <!-- Header Row -->
+      <header class="app-header">
+        <div class="header-breadcrumb">
+          <h1 id="view-title" class="text-gradient">Financial Dashboard</h1>
+        </div>
+
+        <div class="header-actions">
+          <div class="header-search">
+            <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+            <input type="text" id="global-search" placeholder="Search operations, tags...">
+          </div>
+
+          <!-- Light/Dark Toggler -->
+          <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Theme">
+            <!-- Sun Icon -->
+            <svg class="sun-icon" viewBox="0 0 24 24">
+              <path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41l-1.06-1.06zm1.06-12.37c-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06c.39-.38.39-1.02 0-1.41zm-12.37 12.37c-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06c.39-.38.39-1.02 0-1.41z"/>
+            </svg>
+            <!-- Moon Icon -->
+            <svg class="moon-icon" viewBox="0 0 24 24">
+              <path d="M12.3 2a10 10 0 0 0-1.9 19.5 10 10 0 0 0 11.5-12 1 1 0 0 0-1.1-1.1h-.2a8 8 0 1 1-8.3-8.3c.1 0 .2 0 .3-.1a1 1 0 0 0 .7-1.3l-.3-.7a1 1 0 0 0-.7-.3z"/>
+            </svg>
+          </button>
+
+          <!-- Alerts Bell & Dropdown Insight hub -->
+          <div class="notification-bell" id="bell-trigger">
+            <svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+            <div class="bell-badge" id="bell-badge"></div>
+            
+            <div class="notifications-dropdown glass-panel" id="bell-dropdown">
+              <h4 style="font-weight: 700; margin-bottom: 0.5rem; font-size: 0.9rem;">Intelligence Insights</h4>
+              <div id="insights-list" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <!-- Dynamically populated suggestions -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ==========================================================================
+           VIEW 1: DASHBOARD
+           ========================================================================== -->
+      <section class="view-panel active" id="view-dashboard">
+        
+        <!-- Statistics Dashboard Grid -->
+        <div class="dashboard-grid">
+          
+          <div class="stat-card glass-panel glowing-primary" style="--accent-color: var(--accent-primary);">
+            <div class="stat-header">
+              <span>Total Available Wealth</span>
+              <div class="stat-icon">
+                <svg viewBox="0 0 24 24"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8z"/></svg>
+              </div>
+            </div>
+            <div class="stat-value" id="stat-total-balance">$0.00</div>
+            <div class="stat-footer text-muted" id="stat-balance-desc">Reactive Net Cashflow</div>
+          </div>
+
+          <div class="stat-card glass-panel" style="--accent-color: var(--accent-success);">
+            <div class="stat-header">
+              <span>Monthly Inflow</span>
+              <div class="stat-icon">
+                <svg viewBox="0 0 24 24"><path d="M20 12l-1.41-1.41L13 16.17V4h-2v12.17l-5.58-5.59L4 12l8 8 8-8z"/></svg>
+              </div>
+            </div>
+            <div class="stat-value text-green" id="stat-total-income">$0.00</div>
+            <div class="stat-footer" id="stat-income-desc">
+              <span class="text-green">Active Inflow</span>
+            </div>
+          </div>
+
+          <div class="stat-card glass-panel" style="--accent-color: var(--accent-danger);">
+            <div class="stat-header">
+              <span>Monthly Outflow</span>
+              <div class="stat-icon">
+                <svg viewBox="0 0 24 24"><path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"/></svg>
+              </div>
+            </div>
+            <div class="stat-value text-red" id="stat-total-expenses">$0.00</div>
+            <div class="stat-footer" id="stat-expenses-desc">
+              <span class="text-red">Total Deductions</span>
+            </div>
+          </div>
+
+          <div class="stat-card glass-panel" style="--accent-color: var(--accent-secondary);">
+            <div class="stat-header">
+              <span>Net Savings Rate</span>
+              <div class="stat-icon">
+                <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+              </div>
+            </div>
+            <div class="stat-value" id="stat-savings-rate">0%</div>
+            <div class="stat-footer text-muted" id="stat-savings-desc">Remaining cash capacity</div>
+          </div>
+
+        </div>
+
+        <!-- Analytical Charts Row -->
+        <div class="analytics-grid">
+          
+          <div class="chart-card glass-panel">
+            <div class="chart-header">
+              <h2 class="chart-title">Inflow vs Outflow History</h2>
+            </div>
+            <div class="chart-container">
+              <canvas id="balanceChart"></canvas>
+            </div>
+          </div>
+
+          <div class="chart-card glass-panel">
+            <div class="chart-header">
+              <h2 class="chart-title">Outflow Category Breakdown</h2>
+            </div>
+            <div class="chart-container">
+              <canvas id="categoryChart"></canvas>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Dashboard Bottom list blocks -->
+        <div class="sub-sections-grid">
+          
+          <!-- Recent activity ledger panel -->
+          <div class="list-panel glass-panel">
+            <div class="list-panel-header">
+              <h2 class="list-panel-title">Recent Transactions</h2>
+              <button class="filter-tab" style="font-size:0.75rem; padding:0.4rem 0.8rem;" onclick="app.switchView('transactions')">View Ledger</button>
+            </div>
+            <div class="list-items" id="dash-recent-transactions">
+              <!-- Dynamically populated from state -->
+            </div>
+          </div>
+
+          <!-- Active Budgets progress widgets -->
+          <div class="list-panel glass-panel">
+            <div class="list-panel-header">
+              <h2 class="list-panel-title">Budget Allocation status</h2>
+              <button class="filter-tab" style="font-size:0.75rem; padding:0.4rem 0.8rem;" onclick="app.switchView('budgets')">Setup</button>
+            </div>
+            <div class="list-items" id="dash-budget-meters" style="gap: 1.2rem;">
+              <!-- Dynamically populated from state -->
+            </div>
+          </div>
+
+          <!-- Active Savings goals physical preview -->
+          <div class="list-panel glass-panel">
+            <div class="list-panel-header">
+              <h2 class="list-panel-title">Active Savings goals</h2>
+              <button class="filter-tab" style="font-size:0.75rem; padding:0.4rem 0.8rem;" onclick="app.switchView('goals')">Vaults</button>
+            </div>
+            <div class="list-items" id="dash-savings-goals" style="gap: 1rem;">
+              <!-- Dynamically populated from state -->
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ==========================================================================
+           VIEW 2: TRANSACTIONS LEDGER HUB
+           ========================================================================== -->
+      <section class="view-panel" id="view-transactions">
+        
+        <div class="ledger-controls">
+          <div class="filter-group">
+            <button class="filter-tab active" id="tab-all-txs" onclick="app.filterTransactions('all')">All Operations</button>
+            <button class="filter-tab" id="tab-income-txs" onclick="app.filterTransactions('income')">Inflow Only</button>
+            <button class="filter-tab" id="tab-expense-txs" onclick="app.filterTransactions('expense')">Deductions</button>
+          </div>
+
+          <button class="btn-primary" onclick="app.openTxModal('add')">
+            <svg style="width:16px; height:16px;" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+            Add Operation
+          </button>
+        </div>
+
+        <div class="ledger-table-card glass-panel">
+          <div class="ledger-scroll">
+            <table class="ledger-table" id="tx-table">
+              <thead>
+                <tr>
+                  <th>Operation Name</th>
+                  <th>Type</th>
+                  <th>Category</th>
+                  <th>Execution Date</th>
+                  <th>Amount Value</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="tx-table-body">
+                <!-- Dynamically written from JS state -->
+              </tbody>
+            </table>
+            
+            <!-- Empty state illustration -->
+            <div class="empty-state" id="tx-empty-state" style="display: none;">
+              <svg viewBox="0 0 24 24">
+                <path d="M11.5 2C6.81 2 3 5.81 3 10.5S6.81 19 11.5 19h.5v3c0 .55.45 1 1 1h8c.55 0 1-.45 1-1v-8c0-.55-.45-1-1-1h-3V11c0-4.69-3.81-8.5-8.5-8.5zm4.5 10.5V14h3v3h-3v-3.5zm-4.5-9c3.58 0 6.5 2.92 6.5 6.5s-2.92 6.5-6.5 6.5S5 14.08 5 10.5s2.92-6.5 6.5-6.5z"/>
+              </svg>
+              <div class="empty-state-text">No active operations found matching the selection criteria.</div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==========================================================================
+           VIEW 3: BUDGETS STATIONS
+           ========================================================================== -->
+      <section class="view-panel" id="view-budgets">
+        
+        <div class="ledger-controls">
+          <div class="filter-group">
+            <h2 class="chart-title">Reactive Budget Categories</h2>
+          </div>
+          <button class="btn-primary" onclick="app.openBudgetModal()">
+            <svg style="width:16px; height:16px;" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+            Adjust Budget Limits
+          </button>
+        </div>
+
+        <div class="budgets-grid" id="budgets-container">
+          <!-- Dynamically populating from state -->
+        </div>
+
+      </section>
+
+      <!-- ==========================================================================
+           VIEW 4: WEALTH SAVINGS GOALS VAULTS
+           ========================================================================== -->
+      <section class="view-panel" id="view-goals">
+        
+        <div class="ledger-controls">
+          <div class="filter-group">
+            <h2 class="chart-title">Target Accumulation Vaults</h2>
+          </div>
+          <button class="btn-primary" onclick="app.openGoalModal('add')">
+            <svg style="width:16px; height:16px;" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+            Create Goal Vault
+          </button>
+        </div>
+
+        <div class="goals-grid" id="goals-container">
+          <!-- Dynamically populating from state -->
+        </div>
+
+      </section>
+
+      <!-- ==========================================================================
+           VIEW 5: COMPOUND FORECAST SIMULATOR
+           ========================================================================== -->
+      <section class="view-panel" id="view-projections">
+        
+        <div class="projections-layout">
+          
+          <!-- Parameters Form -->
+          <div class="projections-form glass-panel">
+            <h2 class="chart-title text-gradient">Forecaster Parameters</h2>
+            
+            <div class="form-group">
+              <div class="input-slider-container">
+                <div class="slider-val-box">
+                  <label for="slider-capital">Starting Capital</label>
+                  <span class="slider-num-val" id="val-capital">$10,000</span>
+                </div>
+                <input type="range" id="slider-capital" class="custom-range" min="0" max="100000" step="1000" value="10000" oninput="app.calcProjections()">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="input-slider-container">
+                <div class="slider-val-box">
+                  <label for="slider-monthly">Monthly Contributions</label>
+                  <span class="slider-num-val" id="val-monthly">$500</span>
+                </div>
+                <input type="range" id="slider-monthly" class="custom-range" min="0" max="5000" step="50" value="500" oninput="app.calcProjections()">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="input-slider-container">
+                <div class="slider-val-box">
+                  <label for="slider-yield">Expected Annual Interest Rate</label>
+                  <span class="slider-num-val" id="val-yield">8%</span>
+                </div>
+                <input type="range" id="slider-yield" class="custom-range" min="0" max="25" step="0.5" value="8" oninput="app.calcProjections()">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="input-slider-container">
+                <div class="slider-val-box">
+                  <label for="slider-years">Forecast Duration (Years)</label>
+                  <span class="slider-num-val" id="val-years">10 Years</span>
+                </div>
+                <input type="range" id="slider-years" class="custom-range" min="1" max="40" step="1" value="10" oninput="app.calcProjections()">
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Curve Graph Panel -->
+          <div class="projection-card glass-panel">
+            <h2 class="chart-title">Accumulated Growth Projection Curve</h2>
+            
+            <div class="chart-container" style="max-height: 280px; margin-top:1.5rem;">
+              <canvas id="projectionChart"></canvas>
+            </div>
+
+            <div class="proj-metrics-banner">
+              <div class="proj-metric-card">
+                <div class="proj-metric-label">Estimated Future Net Worth</div>
+                <div class="proj-metric-value text-gradient" id="proj-final-wealth">$0.00</div>
+              </div>
+              <div class="proj-metric-card">
+                <div class="proj-metric-label">Interest Gain Compound Profit</div>
+                <div class="proj-metric-value text-green" id="proj-total-interest">$0.00</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- ==========================================================================
+       POP-UP MODAL: ADD / EDIT TRANSACTION
+       ========================================================================== -->
+  <div class="modal-overlay" id="tx-modal">
+    <div class="modal-box glass-panel glowing-primary">
+      <div class="modal-header">
+        <h3 class="modal-title" id="tx-modal-title">Record Operation</h3>
+        <button class="modal-close-btn" onclick="app.closeTxModal()" aria-label="Close Dialog">
+          <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="tx-form" onsubmit="app.handleTxSubmit(event)">
+          <input type="hidden" id="tx-id">
+          
+          <div class="form-group">
+            <label for="tx-name">Operation Name</label>
+            <input type="text" id="tx-name" class="text-input" placeholder="e.g. Workspace Upgrade" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="tx-type">Transaction Type</label>
+              <select id="tx-type" class="select-input" onchange="app.handleTxTypeChange()">
+                <option value="expense">Expense Deduction</option>
+                <option value="income">Income Inflow</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="tx-amount">Amount Value ($)</label>
+              <input type="number" id="tx-amount" class="text-input" min="0.01" step="0.01" placeholder="0.00" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="tx-category">Allocation Category</label>
+              <select id="tx-category" class="select-input">
+                <option value="Housing">Housing</option>
+                <option value="Groceries">Groceries</option>
+                <option value="Utilities">Utilities</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Transport">Transport</option>
+                <option value="Salary">Salary (Inflow)</option>
+                <option value="Investments">Investments</option>
+                <option value="Other">Other Expenses</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="tx-date">Date Executed</label>
+              <input type="date" id="tx-date" class="text-input" required>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 0.5rem;">
+            Commit Operation
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       POP-UP MODAL: BUDGET SETTINGS
+       ========================================================================== -->
+  <div class="modal-overlay" id="budget-modal">
+    <div class="modal-box glass-panel glowing-primary">
+      <div class="modal-header">
+        <h3 class="modal-title">Adjust Category Budgets</h3>
+        <button class="modal-close-btn" onclick="app.closeBudgetModal()" aria-label="Close Dialog">
+          <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="budget-form" onsubmit="app.handleBudgetSubmit(event)">
+          
+          <div class="form-group">
+            <label for="budget-category">Budget Category</label>
+            <select id="budget-category" class="select-input" onchange="app.loadCurrentBudgetLimit()">
+              <option value="Housing">Housing</option>
+              <option value="Groceries">Groceries</option>
+              <option value="Utilities">Utilities</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Transport">Transport</option>
+              <option value="Other">Other Expenses</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="budget-limit">Monthly Limit Budget ($)</label>
+            <input type="number" id="budget-limit" class="text-input" min="0" step="10" placeholder="e.g. 500" required>
+          </div>
+
+          <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 0.5rem;">
+            Save Budget Threshold
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       POP-UP MODAL: CREATE / MODIFY GOAL VAULT
+       ========================================================================== -->
+  <div class="modal-overlay" id="goal-modal">
+    <div class="modal-box glass-panel glowing-primary">
+      <div class="modal-header">
+        <h3 class="modal-title" id="goal-modal-title">Create Saving Vault</h3>
+        <button class="modal-close-btn" onclick="app.closeGoalModal()" aria-label="Close Dialog">
+          <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="goal-form" onsubmit="app.handleGoalSubmit(event)">
+          <input type="hidden" id="goal-id">
+          
+          <div class="form-group" id="goal-field-name">
+            <label for="goal-name">Vault Name / Target</label>
+            <input type="text" id="goal-name" class="text-input" placeholder="e.g. European Retreat" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group" id="goal-field-target">
+              <label for="goal-target">Target Savings ($)</label>
+              <input type="number" id="goal-target" class="text-input" min="1" step="10" placeholder="1000" required>
+            </div>
+            <div class="form-group" id="goal-field-current">
+              <label for="goal-current">Initial Deposit ($)</label>
+              <input type="number" id="goal-current" class="text-input" min="0" step="5" value="0">
+            </div>
+          </div>
+
+          <!-- Vault transaction mode field (only visible for top-up operations) -->
+          <div class="form-group" id="goal-field-transaction" style="display: none;">
+            <label for="goal-trans-type">Vault Action</label>
+            <select id="goal-trans-type" class="select-input">
+              <option value="deposit">Deposit Capital Into Vault</option>
+              <option value="withdraw">Withdraw Capital from Vault</option>
+            </select>
+          </div>
+          <div class="form-group" id="goal-field-trans-amount" style="display: none;">
+            <label for="goal-trans-amount">Operation Capital ($)</label>
+            <input type="number" id="goal-trans-amount" class="text-input" min="0.01" step="0.01" placeholder="0.00">
+          </div>
+
+          <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 0.5rem;">
+            Confirm Vault Allocation
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Toast alerts notification block -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Core Javascript Application Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
